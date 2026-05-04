@@ -13,6 +13,163 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;500;700&display=swap"
         rel="stylesheet">
+
+    <style>
+        /* Chatbase Floating Widget */
+        #chatbase-widget-container {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #chatbase-iframe-wrapper {
+            width: 370px;
+            height: 520px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.12);
+            background: #fff;
+            transform-origin: bottom right;
+            transform: scale(0) translateY(16px);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        #chatbase-iframe-wrapper.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        #chatbase-iframe-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        #chatbase-toggle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0d4d4d 0%, #0a3535 100%);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 24px rgba(13, 77, 77, 0.5), 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        #chatbase-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 32px rgba(13, 77, 77, 0.6), 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        #chatbase-toggle-btn:active {
+            transform: scale(0.95);
+        }
+
+        #chatbase-toggle-btn .icon-chat,
+        #chatbase-toggle-btn .icon-close {
+            position: absolute;
+            transition: opacity 0.2s ease, transform 0.25s ease;
+        }
+
+        #chatbase-toggle-btn .icon-chat {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #chatbase-toggle-btn .icon-close {
+            opacity: 0;
+            transform: scale(0.5) rotate(-90deg);
+        }
+
+        #chatbase-toggle-btn.active .icon-chat {
+            opacity: 0;
+            transform: scale(0.5) rotate(90deg);
+        }
+
+        #chatbase-toggle-btn.active .icon-close {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        #chatbase-toggle-btn .notif-dot {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 12px;
+            height: 12px;
+            background: #d4af37;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            animation: pulse-dot 2s infinite;
+        }
+
+        #chatbase-toggle-btn.active .notif-dot {
+            display: none;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5);
+            }
+
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 5px rgba(212, 175, 55, 0);
+            }
+        }
+
+        #chatbase-tooltip {
+            background: rgba(13, 77, 77, 0.92);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+            position: absolute;
+            right: 72px;
+            bottom: 50%;
+            transform: translateY(50%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        #chatbase-toggle-btn:hover~#chatbase-tooltip {
+            opacity: 1;
+        }
+
+        @media (max-width: 480px) {
+            #chatbase-widget-container {
+                bottom: 16px;
+                right: 16px;
+            }
+
+            #chatbase-iframe-wrapper {
+                width: calc(100vw - 32px);
+                height: 70vh;
+                border-radius: 16px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -107,9 +264,9 @@
                         <h2>Start Your <span>Journey</span></h2>
                         <p>Contact us today for a free consultation and take the first step towards a healthier you.</p>
                         <ul class="contact-list">
-                            <li>📍 123 Wellness Ave, Healthy City</li>
-                            <li>📧 hello@hayatsnutrition.com</li>
-                            <li>📞 +1 (555) 123-4567</li>
+                            <li>📧 <a href="mailto:hayatsnutrition@gmail.com"
+                                    style="color:inherit;opacity:0.9;text-decoration:none;">hayatsnutrition@gmail.com</a>
+                            </li>
                         </ul>
                     </div>
                     <form class="contact-form" id="contactForm">
@@ -142,7 +299,55 @@
         </div>
     </footer>
 
+    <!-- Chatbase Floating Chat Widget -->
+    <div id="chatbase-widget-container">
+        <div id="chatbase-iframe-wrapper">
+            <iframe src="https://www.chatbase.co/chatbot-iframe/vUsYd1o1Aa0QHLpRDYPTE" allow="microphone"
+                title="Nutrition Assistant Chat">
+            </iframe>
+        </div>
+        <div style="position:relative; display:flex; align-items:center;">
+            <button id="chatbase-toggle-btn" aria-label="Open chat assistant" aria-expanded="false">
+                <svg class="icon-chat" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+                    fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <span class="notif-dot"></span>
+            </button>
+            <span id="chatbase-tooltip">Chat with us!</span>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script>
+        (function () {
+            const btn = document.getElementById('chatbase-toggle-btn');
+            const wrapper = document.getElementById('chatbase-iframe-wrapper');
+            let isOpen = false;
+
+            btn.addEventListener('click', function () {
+                isOpen = !isOpen;
+                wrapper.classList.toggle('open', isOpen);
+                btn.classList.toggle('active', isOpen);
+                btn.setAttribute('aria-expanded', isOpen);
+            });
+
+            document.addEventListener('click', function (e) {
+                const container = document.getElementById('chatbase-widget-container');
+                if (isOpen && !container.contains(e.target)) {
+                    isOpen = false;
+                    wrapper.classList.remove('open');
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
